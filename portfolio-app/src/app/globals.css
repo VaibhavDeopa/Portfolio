@@ -1,0 +1,287 @@
+@import "tailwindcss";
+
+/* ═══════════════════════════════════════════════
+   CYBERPUNK DESIGN SYSTEM — ruckie.cz inspired
+   ═══════════════════════════════════════════════ */
+
+@theme inline {
+  /* ── Color Palette ── */
+  --color-navy-950: #050810;
+  --color-navy-900: #0a0e1a;
+  --color-navy-800: #0f1923;
+  --color-navy-700: #162032;
+  --color-navy-600: #1e2d45;
+  --color-navy-500: #2a3f5f;
+
+  --color-neon-cyan: #00f2ff;
+  --color-neon-cyan-dim: #00b8c4;
+  --color-neon-magenta: #ff006e;
+  --color-neon-magenta-dim: #c4004f;
+  --color-neon-blue: #4361ee;
+  --color-neon-purple: #7b2ff7;
+  --color-neon-green: #00ff88;
+
+  --color-surface: #0d1520;
+  --color-surface-elevated: #131d2e;
+  --color-surface-hover: #182840;
+
+  --color-text-primary: #e8ecf1;
+  --color-text-secondary: #8899aa;
+  --color-text-muted: #556677;
+
+  --color-border: #1e2d45;
+  --color-border-glow: #00f2ff33;
+
+  /* ── Fonts ── */
+  --font-sans: var(--font-inter), system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), "Fira Code", "Consolas", monospace;
+
+  /* ── Spacing ── */
+  --section-gap: 8rem;
+
+  /* ── Animations ── */
+  --ease-smooth: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* ── Radii ── */
+  --radius-card: 1rem;
+  --radius-terminal: 0.75rem;
+  --radius-button: 9999px;
+
+  /* ── Shadows ── */
+  --shadow-glow-cyan: 0 0 20px #00f2ff33, 0 0 60px #00f2ff11;
+  --shadow-glow-magenta: 0 0 20px #ff006e33, 0 0 60px #ff006e11;
+  --shadow-glow-sm: 0 0 10px #00f2ff22;
+  --shadow-card: 0 4px 30px rgba(0, 0, 0, 0.4);
+}
+
+/* ── Base Styles ── */
+:root {
+  --background: #050810;
+  --foreground: #e8ecf1;
+  color-scheme: dark;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #1e2d45 transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 6px;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: #1e2d45;
+  border-radius: 3px;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background: #2a3f5f;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background: #00f2ff33;
+  color: #00f2ff;
+}
+
+/* ── Glow Utilities ── */
+.glow-text-cyan {
+  text-shadow: 0 0 10px #00f2ff88, 0 0 40px #00f2ff44, 0 0 80px #00f2ff22;
+}
+
+.glow-text-magenta {
+  text-shadow: 0 0 10px #ff006e88, 0 0 40px #ff006e44, 0 0 80px #ff006e22;
+}
+
+.glow-text-subtle {
+  text-shadow: 0 0 8px #00f2ff44, 0 0 20px #00f2ff22;
+}
+
+.glow-border {
+  box-shadow: 0 0 15px #00f2ff22, inset 0 0 15px #00f2ff08;
+  border-color: #00f2ff44;
+}
+
+.glow-border-magenta {
+  box-shadow: 0 0 15px #ff006e22, inset 0 0 15px #ff006e08;
+  border-color: #ff006e44;
+}
+
+/* ── Glass Effect ── */
+.glass {
+  background: rgba(13, 21, 32, 0.7);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(30, 45, 69, 0.5);
+}
+
+.glass-elevated {
+  background: rgba(19, 29, 46, 0.8);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(30, 45, 69, 0.6);
+}
+
+/* ── Gradient Utilities ── */
+.gradient-text-cyber {
+  background: linear-gradient(135deg, #00f2ff 0%, #4361ee 50%, #ff006e 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.gradient-border {
+  position: relative;
+}
+
+.gradient-border::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  background: linear-gradient(135deg, #00f2ff44, #4361ee44, #ff006e44);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* ── Animations ── */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 1; }
+}
+
+@keyframes pulse-neon {
+  0%, 100% { box-shadow: 0 0 5px #00f2ff44, 0 0 20px #00f2ff22; }
+  50% { box-shadow: 0 0 15px #00f2ff88, 0 0 40px #00f2ff44, 0 0 60px #00f2ff22; }
+}
+
+@keyframes slide-up {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes typing-cursor {
+  0%, 100% { border-color: #00f2ff; }
+  50% { border-color: transparent; }
+}
+
+@keyframes trace-flow {
+  0% {
+    stroke-dashoffset: 1000;
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+
+@keyframes node-pulse {
+  0%, 100% {
+    r: 3;
+    opacity: 0.6;
+  }
+  50% {
+    r: 5;
+    opacity: 1;
+  }
+}
+
+@keyframes scanline {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100vh); }
+}
+
+@keyframes scroll-indicator {
+  0% { opacity: 1; transform: translateY(0); }
+  50% { opacity: 0.3; transform: translateY(8px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 3s ease-in-out infinite;
+}
+
+.animate-pulse-neon {
+  animation: pulse-neon 2s ease-in-out infinite;
+}
+
+.animate-scroll-indicator {
+  animation: scroll-indicator 2s ease-in-out infinite;
+}
+
+/* ── Circuit Background Pattern ── */
+.circuit-bg {
+  background-image:
+    radial-gradient(circle at 25% 25%, #00f2ff08 0%, transparent 50%),
+    radial-gradient(circle at 75% 75%, #ff006e08 0%, transparent 50%),
+    linear-gradient(rgba(0, 242, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 242, 255, 0.03) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 60px 60px, 60px 60px;
+}
+
+/* ── Terminal Chrome ── */
+.terminal-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}
+
+.terminal-dot-red { background: #ff5f57; }
+.terminal-dot-yellow { background: #ffbd2e; }
+.terminal-dot-green { background: #28c840; }
+
+/* ── Section Divider ── */
+.section-divider {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    #00f2ff33 20%,
+    #00f2ff66 50%,
+    #00f2ff33 80%,
+    transparent 100%
+  );
+}
+
+/* ── Responsive Typography ── */
+@media (max-width: 640px) {
+  :root {
+    --section-gap: 4rem;
+  }
+}
